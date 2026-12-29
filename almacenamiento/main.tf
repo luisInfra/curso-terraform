@@ -14,7 +14,7 @@ provider "azurerm" {
 }
 
 resource "azurerm_resource_group" "rg" {
-  name     = "grupoAlmacenamiento"
+  name     = "grupo_de_Almacenamiento_luis"
   location = "brazilsouth"
 }
 
