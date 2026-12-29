@@ -1,3 +1,4 @@
 variable "rg_nombre" {
-  type = string
+  description = "Nombre del Resource Group de Azure"
+  type        = string
 }
