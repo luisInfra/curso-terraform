@@ -15,7 +15,6 @@ provider "azurerm" {
 
 variable "rg_nombre" {
   type = string
-  default = "miPrimerGrupoLuis"
 }
 
 resource "azurerm_resource_group" "rg" {
