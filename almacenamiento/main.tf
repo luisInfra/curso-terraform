@@ -19,11 +19,12 @@ resource "azurerm_resource_group" "rg" {
 }
 
 resource "azurerm_storage_account" "storage_account" {
-  name                     = "luisbecerra_devplatzi"
+  name                     = "luisbecerraplatzi"
   resource_group_name      = azurerm_resource_group.rg.name
   location                 = azurerm_resource_group.rg.location
   account_tier             = "Standard"
   account_replication_type = "GRS"
+  infrastructure_encryption_enabled = true
 
   tags = {
     environment = "staging"
