@@ -19,11 +19,11 @@ resource "azurerm_resource_group" "rg" {
 }
 
 resource "azurerm_storage_account" "storage_account" {
-  name                     = "luisbecerratestplatzy"
-  resource_group_name      = azurerm_resource_group.rg.name
-  location                 = azurerm_resource_group.rg.location
-  account_tier             = "Standard"
-  account_replication_type = "GRS"
+  name                              = "luisbecerratestplatzy"
+  resource_group_name               = azurerm_resource_group.rg.name
+  location                          = azurerm_resource_group.rg.location
+  account_tier                      = "Standard"
+  account_replication_type          = "GRS"
   infrastructure_encryption_enabled = true
 
   tags = {
@@ -32,6 +32,6 @@ resource "azurerm_storage_account" "storage_account" {
 }
 
 output "cadena_conexion" {
-  value = azurerm_storage_account.storage_account.primary_connection_string
+  value     = azurerm_storage_account.storage_account.primary_connection_string
   sensitive = true
 }
