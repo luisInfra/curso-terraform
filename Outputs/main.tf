@@ -19,5 +19,5 @@ resource "azurerm_resource_group" "rg" {
 }
 
 output "nombre_rg_output" {
-  value = azurerm_resource_group.rg.location
+  value = azurerm_resource_group.rg.id
 }
