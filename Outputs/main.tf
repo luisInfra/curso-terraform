@@ -17,7 +17,3 @@ resource "azurerm_resource_group" "rg" {
   name     = var.rg_nombre
   location = "mexicocentral"
 }
-
-output "nombre_rg_output" {
-  value = azurerm_resource_group.rg.id
-}
