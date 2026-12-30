@@ -25,7 +25,7 @@ jobs:
 
     - name: Validar runner
       run: |
-         echo "Runner funcionando"
+         echo "Runner funcionando exitosamente"
          uname -a
     
     - name: TerraformSetup
