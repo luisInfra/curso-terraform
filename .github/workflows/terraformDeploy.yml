@@ -20,8 +20,16 @@ jobs:
       run:
         working-directory: ${{ github.workspace }}/cicd
     steps:
-    - uses: actions/checkout@v2
-    - uses: hashicorp/setup-terraform@v1 
+    - name: Checkout
+      uses: actions/checkout@v4
+
+    - name: Validar runner
+      run: |
+         echo "Runner funcionando"
+         uname -a
+    
+    - name: TerraformSetup
+      uses: hashicorp/setup-terraform@v1 
     
     - name: Testing
       id: test
