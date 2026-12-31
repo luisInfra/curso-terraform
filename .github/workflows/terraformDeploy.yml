@@ -41,7 +41,7 @@ jobs:
 
     - name: Terraform unlock
       id: unlock
-      run: terraform force-unlock ae96a2d4-dc4a-509d-78da-b37f640657cc
+      run: terraform force-unlock -force ae96a2d4-dc4a-509d-78da-b37f640657cc
 
     - name: Terraform validate
       id: validate
