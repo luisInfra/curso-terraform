@@ -18,6 +18,16 @@ resource "azurerm_resource_group" "rg" {
   location = "eastus2"
 }
 
+import {
+  to = azurerm_storage_account.storage
+  id = "/subscriptions/***/resourceGroups/cicd-group/providers/Microsoft.Storage/storageAccounts/continousdeploymentlb/blobServices/default/containers/platzimorelia"
+}
+
+import {
+  to = azurerm_storage_account.storage
+  id = "/subscriptions/***/resourceGroups/cicd-group/providers/Microsoft.Storage/storageAccounts/continousdeploymentlb/blobServices/default/containers/oscarbarajas"
+}
+
 resource "azurerm_storage_account" "storage" {
   name                            = "continousdeploymentlb"
   resource_group_name             = azurerm_resource_group.rg.name
