@@ -36,7 +36,7 @@ resource "azurerm_storage_account" "storage" {
   account_replication_type        = "LRS"
   allow_nested_items_to_be_public = false
 }
-
+/*
 resource "azurerm_storage_container" "container_luis" {
   name                  = "platzimorelia"
   storage_account_id    = azurerm_storage_account.storage.id
@@ -47,4 +47,4 @@ resource "azurerm_storage_container" "container_oscar" {
   name                  = "oscarbarajas"
   storage_account_id    = azurerm_storage_account.storage.id
   container_access_type = "private"
-}
+}*/
