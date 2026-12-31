@@ -39,18 +39,14 @@ jobs:
       id: init
       run: terraform init -backend-config="sas_token=${{secrets.SAS_TOKEN}}"
 
-    - name: Terraform unlock
-      id: unlock
-      run: terraform force-unlock -force ae96a2d4-dc4a-509d-78da-b37f640657cc
-
     - name: Terraform validate
       id: validate
       run: terraform validate -no-color
 
     - name: Terraform plan
       id: plan
-      run: terraform plan -out plan.out
+      run: terraform plan -out plan.out -no-color -lock-timeout=5m
 
     - name: Terraform apply
       id: apply
-      run: terraform apply "plan.out"
+      run: terraform apply "plan.out" -no-color -lock-timeout=5m
