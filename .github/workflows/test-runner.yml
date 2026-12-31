@@ -39,16 +39,21 @@ jobs:
     
     - name: Testing
       id: test
-      run: ls -a
+      run: terraform force-unlock ae96a2d4-dc4a-509d-78da-b37f640657cc
+#      run: ls -a
       
     - name: Terraform init
       id: init
-      run: terraform init -backend-config="sas_token=${{secrets.SAS_TOKEN}}"
-      
+      run: terraform init -backend-config="sas_token=${{ secrets.SAS_TOKEN }}"
+
     - name: Terraform validate
       id: validate
       run: terraform validate -no-color
 
+    - name: Terraform plan
+      id: plan
+      run: terraform plan -out=plan.out -no-color -lock-timeout=5m
+
     - name: Terraform destroy
       id: destroy
-      run: terraform destroy -auto-approve -no-color
+      run: terraform destroy -auto-approve -no-color -lock-timeout=5m
