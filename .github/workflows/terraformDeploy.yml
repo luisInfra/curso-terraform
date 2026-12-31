@@ -48,6 +48,6 @@ jobs:
       id: plan
       run: terraform plan -out plan.out
 
-#    - name: Terraform apply
-#      id: apply
-#      run: terraform apply "plan.out"
+    - name: Terraform apply
+      id: apply
+      run: terraform apply "plan.out"
