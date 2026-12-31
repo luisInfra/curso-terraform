@@ -39,8 +39,7 @@ jobs:
     
     - name: Testing
       id: test
-      run: terraform force-unlock ae96a2d4-dc4a-509d-78da-b37f640657cc
-#      run: ls -a
+      run: ls -a
       
     - name: Terraform init
       id: init

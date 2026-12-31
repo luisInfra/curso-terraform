@@ -37,9 +37,12 @@ jobs:
       
     - name: Terraform init
       id: init
-#      run: terraform init
       run: terraform init -backend-config="sas_token=${{secrets.SAS_TOKEN}}"
-      
+
+    - name: Terraform unlock
+      id: unlock
+      run: terraform force-unlock ae96a2d4-dc4a-509d-78da-b37f640657cc
+
     - name: Terraform validate
       id: validate
       run: terraform validate -no-color
