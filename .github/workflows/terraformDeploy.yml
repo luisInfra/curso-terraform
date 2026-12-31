@@ -49,4 +49,4 @@ jobs:
 
     - name: Terraform apply
       id: apply
-      run: terraform apply "plan.out" -lock-timeout=5m
+      run: terraform apply -lock-timeout=5m -no-color "plan.out"
