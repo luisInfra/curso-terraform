@@ -18,16 +18,6 @@ resource "azurerm_resource_group" "rg" {
   location = "eastus2"
 }
 
-import {
-  to = azurerm_storage_account.storage
-  id = "/subscriptions/***/resourceGroups/cicd-group/providers/Microsoft.Storage/storageAccounts/continousdeploymentlb/blobServices/default/containers/platzimorelia"
-}
-
-import {
-  to = azurerm_storage_account.storage
-  id = "/subscriptions/***/resourceGroups/cicd-group/providers/Microsoft.Storage/storageAccounts/continousdeploymentlb/blobServices/default/containers/oscarbarajas"
-}
-
 resource "azurerm_storage_account" "storage" {
   name                            = "continousdeploymentlb"
   resource_group_name             = azurerm_resource_group.rg.name
@@ -36,7 +26,7 @@ resource "azurerm_storage_account" "storage" {
   account_replication_type        = "LRS"
   allow_nested_items_to_be_public = false
 }
-/*
+
 resource "azurerm_storage_container" "container_luis" {
   name                  = "platzimorelia"
   storage_account_id    = azurerm_storage_account.storage.id
@@ -47,4 +37,4 @@ resource "azurerm_storage_container" "container_oscar" {
   name                  = "oscarbarajas"
   storage_account_id    = azurerm_storage_account.storage.id
   container_access_type = "private"
-}*/
+}
